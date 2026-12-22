@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o '*.zip'
+      - run: sed -i 's/setSharedInputStream(in)/setInputStream(in.get())/; s/setSharedOutputStream(out)/setOutputStream(out.get())/' PedalBox/app/src/main/cpp/engine.cpp
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
